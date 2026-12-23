@@ -1,16 +1,12 @@
-/** Active income categories for new records (A–Z, "Others" last). */
+/** Active income categories for new records. Order matches the requested list; "Others" is last. */
 export const INCOME_CATEGORIES = [
   "Accompaniment",
-  "Church",
-  "Competition Prize",
-  "Festival",
   "Grant",
-  "Meals",
   "Performance",
-  "Private Event",
-  "Scholarship",
-  "Teaching - KCL",
-  "Teaching - Private",
+  "Private teaching",
+  "Prize : competitions, etc",
+  "School, e.g. KCL",
+  "Scholarships",
   "Others",
 ] as const;
 
@@ -18,18 +14,26 @@ export const INCOME_CATEGORIES = [
 export const LEGACY_INCOME_CATEGORIES = [
   "Accompanying",
   "Arranging",
+  "Church",
   "Church Service",
+  "Competition Prize",
   "Composition",
+  "Festival",
   "KCL Teaching",
+  "Meals",
   "Musical Director",
   "Online Teaching",
   "Other",
   "Other Income",
   "Piano Teaching",
+  "Private Event",
   "Private Teaching",
   "Recording Session",
   "Royalties",
   "Royalties Theatre",
+  "Scholarship",
+  "Teaching - KCL",
+  "Teaching - Private",
   "Theatre",
 ] as const;
 
@@ -168,12 +172,9 @@ export function getIncomeSelectOptions(currentValue?: string): string[] {
   return buildIncomeOptions({ currentValue });
 }
 
-/** Filter dropdown for Income lists — same active list; adds in-use historical categories only. */
-export function getIncomeFilterOptions(fromRecords: string[] = []): string[] {
-  const filteredRecords = fromRecords.filter((cat) => cat !== "Other");
-  return buildIncomeOptions({ fromRecords: filteredRecords }).filter(
-    (cat) => cat !== "Other"
-  );
+/** Filter dropdown for Income lists — same active list as Add Record. */
+export function getIncomeFilterOptions(_fromRecords: string[] = []): string[] {
+  return [...INCOME_CATEGORIES];
 }
 
 /** Dropdown options for Add/Edit Record (includes current value if historical). */

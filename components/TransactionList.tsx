@@ -165,7 +165,9 @@ export default function TransactionList({
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="input-field py-2"
           >
-            <option value="all">All categories</option>
+            <option value="all">
+              {typeFilter === "income" ? "All Categories" : "All categories"}
+            </option>
             {categoryOptions.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}

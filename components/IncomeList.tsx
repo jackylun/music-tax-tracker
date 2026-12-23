@@ -229,7 +229,7 @@ export default function IncomeList({
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="input-field py-2"
           >
-            <option value="all">All categories</option>
+            <option value="all">All Categories</option>
             {categories.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}

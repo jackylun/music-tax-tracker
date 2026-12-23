@@ -43,34 +43,38 @@ const BANKS = extractStringArray(paymentSource, "BANKS");
 
 const EXPECTED_INCOME_CATEGORIES = [
   "Accompaniment",
-  "Church",
-  "Competition Prize",
-  "Festival",
   "Grant",
-  "Meals",
   "Performance",
-  "Private Event",
-  "Scholarship",
-  "Teaching - KCL",
-  "Teaching - Private",
+  "Private teaching",
+  "Prize : competitions, etc",
+  "School, e.g. KCL",
+  "Scholarships",
   "Others",
 ];
 
 const REMOVED_INCOME = [
   "Accompanying",
   "Arranging",
+  "Church",
   "Church Service",
+  "Competition Prize",
   "Composition",
+  "Festival",
   "KCL Teaching",
+  "Meals",
   "Musical Director",
   "Online Teaching",
   "Other",
   "Other Income",
   "Piano Teaching",
+  "Private Event",
   "Private Teaching",
   "Recording Session",
   "Royalties",
   "Royalties Theatre",
+  "Scholarship",
+  "Teaching - KCL",
+  "Teaching - Private",
   "Theatre",
 ];
 
@@ -130,7 +134,7 @@ function main() {
   console.log("\nCategory & payment method verification\n");
 
   const incomeSelect = buildIncomeOptions();
-  const incomeFilter = buildIncomeOptions({ fromRecords: [] });
+  const incomeFilter = [...INCOME_CATEGORIES];
   const expenseSelect = buildSelectOptions(
     EXPENSE_CATEGORIES,
     LEGACY_EXPENSE_CATEGORIES
@@ -141,15 +145,15 @@ function main() {
   );
 
   test(
-    "Add Record has exactly 12 income categories",
+    "Add Record has exactly 8 income categories",
     JSON.stringify(incomeSelect) === JSON.stringify(EXPECTED_INCOME_CATEGORIES) &&
-      incomeSelect.length === 12
+      incomeSelect.length === 8
   );
 
   test(
-    "Records Income filter has exactly 12 active categories",
+    "Records Income filter has exactly 8 active categories",
     JSON.stringify(incomeFilter) === JSON.stringify(EXPECTED_INCOME_CATEGORIES) &&
-      incomeFilter.length === 12
+      incomeFilter.length === 8
   );
 
   test(
@@ -162,7 +166,7 @@ function main() {
     JSON.stringify(expenseSelect) === JSON.stringify(expenseFilter)
   );
 
-  test("Scholarship in Income", INCOME_CATEGORIES.includes("Scholarship"));
+  test("Scholarships in Income", INCOME_CATEGORIES.includes("Scholarships"));
 
   test(
     "Others is last in Income",
@@ -199,11 +203,8 @@ function main() {
   );
 
   test(
-    "Active income categories sorted A-Z before Others",
-    JSON.stringify(INCOME_CATEGORIES.slice(0, -1)) ===
-      JSON.stringify(
-        [...INCOME_CATEGORIES.slice(0, -1)].sort((a, b) => a.localeCompare(b))
-      )
+    "Active income categories match requested order",
+    JSON.stringify(INCOME_CATEGORIES) === JSON.stringify(EXPECTED_INCOME_CATEGORIES)
   );
 
   test(
@@ -218,16 +219,19 @@ function main() {
       !INCOME_CATEGORIES.includes("Other")
   );
 
-  for (const cat of [
-    "Accompaniment",
-    "Church",
-    "Meals",
-    "Private Event",
-    "Teaching - KCL",
-    "Teaching - Private",
-  ]) {
+  for (const cat of EXPECTED_INCOME_CATEGORIES) {
     test(`${cat} is active`, INCOME_CATEGORIES.includes(cat));
   }
+
+  test(
+    "Add form label uses Income Categories",
+    read("components/TransactionForm.tsx").includes("Income Categories")
+  );
+
+  test(
+    "Income records filter label uses All Categories",
+    read("components/IncomeList.tsx").includes("All Categories")
+  );
 
   test(
     "Removed expense categories not in active list",

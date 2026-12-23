@@ -395,7 +395,7 @@ export default function TransactionForm({
 
       <div>
         <label className={labelClass} htmlFor="category">
-          {type === "income" ? "Income Category" : "Category"}
+          {type === "income" ? "Income Categories" : "Category"}
         </label>
         <CategorySelect
           type={type}
